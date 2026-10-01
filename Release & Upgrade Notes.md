@@ -18,6 +18,17 @@ Use this page to track version-level behavior changes, upgrade steps, and rollba
 
 ## Release History
 
+### Version `0.5.24`
+
+- Release date: 2026-10-01
+- Use the environment's `MCP_API_KEY` for OAuth browser consent; ignore legacy `MCP_OAUTH_KEY_VERSION`.
+- Preserve legacy key metadata for old-worker compatibility and same-key rollback. Fresh databases do not create the old table.
+- Key changes preserve OAuth clients, authorization codes and issued tokens; use explicit revocation when needed.
+- Stop every instance using the issuer before rotating the key, then restart all with the same new value. Stale instances are not disabled by a database guard.
+- Upgrade: install `proxmox-mcp-plus==0.5.24` or pull `ghcr.io/rekklesna/proxmoxmcp-plus:0.5.24`.
+- Rollback: keep the original key and legacy version. After key rotation, restore the original configuration or follow the old version's rotation procedure, which invalidates OAuth state.
+- See the [v0.5.24 release and upgrade notes](https://github.com/RekklesNA/ProxmoxMCP-Plus/releases/tag/v0.5.24).
+
 ### Version `0.5.15`
 
 - Release date: 2026-09-04
