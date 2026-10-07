@@ -18,6 +18,16 @@ Use this page to track version-level behavior changes, upgrade steps, and rollba
 
 ## Release History
 
+### Version `0.5.25`
+
+- Release date: 2026-10-07
+- Fix Chromium OAuth consent navigation through cross-origin callback redirects (#143).
+- Successful consent POSTs return `303` and callbacks receive GET; SDK authorization redirects remain `302`.
+- Retain the fixed form target, escaped client details, anti-framing/no-referrer protections and failed-login rate limiting.
+- Upgrade: install `proxmox-mcp-plus==0.5.25` or pull `ghcr.io/rekklesna/proxmoxmcp-plus:0.5.25`, then restart and retry OAuth. No configuration or database migration is required.
+- Independent real-Chromium/PostgreSQL testing used local callback services; a live ChatGPT account was not connected.
+- See the [v0.5.25 release notes](https://github.com/RekklesNA/ProxmoxMCP-Plus/releases/tag/v0.5.25) for validation and rollback behavior.
+
 ### Version `0.5.24`
 
 - Release date: 2026-10-01
