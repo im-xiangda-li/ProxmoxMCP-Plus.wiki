@@ -2,7 +2,9 @@
 
 This page covers the common ways to connect MCP clients and HTTP clients to ProxmoxMCP-Plus.
 
-For Claude Code, follow [Read-only Proxmox MCP with Claude Code](Read-only-Proxmox-MCP-with-Claude-Code) to connect with a Proxmox audit token and query node and guest status.\n\n## Choose A Connection Pattern
+For Claude Code, follow [Read-only Proxmox MCP with Claude Code](Read-only-Proxmox-MCP-with-Claude-Code) to connect with a Proxmox audit token and query node and guest status.
+
+## Choose A Connection Pattern
 
 | Client or use case | Recommended pattern | Target |
 | --- | --- | --- |
