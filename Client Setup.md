@@ -13,7 +13,8 @@ For Claude Code, follow [Read-only Proxmox MCP with Claude Code](Read-only-Proxm
 | VS Code / GitHub Copilot agent mode | MCP stdio, or Streamable HTTP where supported | local command or remote MCP endpoint |
 | Codex | MCP stdio | local command configured in Codex MCP settings |
 | OpenCode | MCP stdio with env file | examples under `proxmox-config/opencode/` |
-| Open WebUI or HTTP-only tools | OpenAPI bridge | `http://<host>:8811/docs` and `/openapi.json` |
+| Open WebUI | [MCP Streamable HTTP](Read-only-Proxmox-MCP-with-Open-WebUI) or OpenAPI | `/mcp` or `/openapi.json` |
+| HTTP-only tools | OpenAPI bridge | `http://<host>:8811/docs` and `/openapi.json` |
 | Remote MCP clients | MCP Streamable HTTP | `http://<host>:8000/mcp` |
 
 Use MCP stdio when the client can launch the server locally. Use MCP Streamable HTTP when the server runs on another host. Use OpenAPI when the consumer only understands HTTP or Swagger-style schemas.
