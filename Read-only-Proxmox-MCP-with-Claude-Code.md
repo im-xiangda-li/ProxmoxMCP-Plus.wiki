@@ -66,4 +66,4 @@ Stopped LXC: media-cache (203), pve-lab-a
 
 If the process fails to start, check that `uvx` is on your PATH and Claude Code can read the JSON path. For a TLS error with a private CA, add `"REQUESTS_CA_BUNDLE=/absolute/path/to/ca-bundle.pem"` after the config path in the same `--env` argument list. Keep `verify_ssl` enabled. If an API call returns 401, check the user, token name, and secret. For 403 or unexpectedly empty results, check the ACLs for both the user and the token.
 
-If you try this on your lab, I'd like to hear which check you'd add to the first report. Please leave hostnames and credentials out of anything you share. [ProxmoxMCP-Plus on GitHub](https://github.com/RekklesNA/ProxmoxMCP-Plus)\n
+If you try this on your lab, I'd like to hear which check you'd add to the first report. Please leave hostnames and credentials out of anything you share. [ProxmoxMCP-Plus on GitHub](https://github.com/RekklesNA/ProxmoxMCP-Plus)
