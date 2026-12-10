@@ -18,26 +18,226 @@ Use this page to track version-level behavior changes, upgrade steps, and rollba
 
 ## Release History
 
+### Version `0.7.8`
+
+- Pre-flights `VM.Allocate` on `/vms/{vmid}` via `GET /access/permissions?path=/vms/{vmid}` before stopping running QEMU VMs or LXC containers during forced deletion (`delete_vm` / `delete_container` with `force=True`), preventing unauthorized deletes from force-stopping running guests.
+- Migrates remaining `RekklesNA` / `ghcr.io/rekklesna/` references across docs, GHCR examples, package metadata, and MCP Registry metadata (`server.json` + `README.md` `mcp-name` ownership marker) to `im-xiangda-li` / `io.github.im-xiangda-li/proxmox-mcp-plus`.
+- See [v0.7.8 notes](../releases/v0.7.8.md).
+
+### Version `0.7.7`
+
+- Switches `get_storage` to read status and usage from `GET /cluster/resources?type=storage` in a single request instead of per-storage status calls, with disabled-storage short-circuiting and fallback to per-storage status lookups when unavailable.
+- See [v0.7.7 notes](../releases/v0.7.7.md).
+
+### Version `0.7.6`
+
+- Adds `update_vm_resources` for QEMU VM CPU cores, memory, balloon target, and additive disk resizing (`PUT .../resize`) with background job tracking, explicit `hotplug` warnings on running VMs, and high-risk policy enforcement.
+- See [v0.7.6 notes](../releases/v0.7.6.md).
+
+### Version `0.7.5`
+
+- Adds opt-in stateless Streamable HTTP mode (`mcp.stateless_http` / `MCP_STATELESS_HTTP`) so clients survive container restarts without `404` session errors.
+- Updates `pydantic-monty`, `pydantic-monty-client`, and `pydantic-monty-runtime` to `1.7.0` in the hashed runtime lock.
+- See [v0.7.5 notes](../releases/v0.7.5.md).
+
+### Version `0.7.4`
+
+- Adds optional direct SSH for Linux VM commands while retaining the Guest Agent default.
+- See [v0.7.4 notes](../releases/v0.7.4.md).
+
+### Version `0.7.3`
+
+- Updates CodeQL and Dependency Review to reviewed immutable Action revisions.
+- Preserves runtime dependencies, workflow permissions and security thresholds.
+- See [v0.7.3 notes](../releases/v0.7.3.md).
+
+### Version `0.7.2`
+
+- Adds BIOS, EFI vars disk, Secure Boot key enrollment and TPM 2.0 options to VM creation and updates.
+- Refuses to allocate over an EFI or TPM disk referenced by the active or pending configuration.
+- See [v0.7.2 notes](../releases/v0.7.2.md).
+
+### Version `0.7.1`
+
+- Updates Monty, its Python client and the worker runtime to 1.6.0 in the hashed lock.
+- Updates both CodeQL Action steps to the same reviewed immutable revision.
+- See [v0.7.1 notes](../releases/v0.7.1.md).
+
+### Version `0.7.0`
+
+- Requires 100% statement and branch coverage across every runtime module on Python 3.11 and 3.12.
+- Keeps stopped-container memory at zero instead of replacing it with historical RRD usage.
+- Includes the OpenTelemetry security update, task polling, tool annotations, OpenAPI rate-limit and image-build fixes.
+- See [v0.7.0 notes](../releases/v0.7.0.md).
+
+### Version `0.6.10`
+
+- Updates Monty, its client and runtime packages to 1.5.0, including the universal runtime lock and hashes.
+- Updates the pinned GHCR login action and aligns CodeQL init and analyze versions.
+- Groups future CodeQL action updates to prevent incompatible mixed versions.
+- No configuration or database migration is required. See [v0.6.10 notes](../releases/v0.6.10.md).
+
+### Version `0.6.9`
+
+- Updates Monty and its client/runtime packages to 1.4.0, including the universal runtime lock and hashes.
+- Allows mypy 2.x and updates the pinned GHCR login action to 4.7.0.
+- No configuration or database migration is required. Restart workers or recreate containers and reconnect clients.
+- See [v0.6.9 notes](../releases/v0.6.9.md) for upgrade and rollback steps.
+
+### Version `0.6.8`
+
+- Advertises MCP annotations for all 65 built-in tools, with conservative hints for interrupting backup modes, guest power changes and incremental disk growth.
+- Adds annotations to Code Mode: local search/schema discovery are read-only; execution may invoke destructive, non-idempotent external operations.
+- Retains explicit plugin overrides and server-side permission, target, command and approval enforcement. Restart workers and reconnect clients to refresh tool discovery.
+- No configuration or database migration is required. See [v0.6.8 notes](../releases/v0.6.8.md).
+
+### Version `0.6.7`
+
+- Adds optional HA-aware guest deletion with `purge`, preserves positional approval arguments, and waits for the actual stopped state before forced deletion.
+- Retains purge intent across persisted retries; older recipes keep their previous behavior. No database migration is required.
+- Updates Monty to 1.2.0, refreshes the certifi trust bundle, updates pinned CI/publishing actions and typing stubs, and rejects incompatible runtime locks during validation and image builds.
+- Adds community contribution, conduct, issue/PR, and accessibility guidance. Restart workers and reconnect MCP clients after upgrading.
+- See [v0.6.7 notes](../releases/v0.6.7.md) for upgrade and irreversible-deletion behavior.
+
+### Version `0.6.6`
+
+- Fixes #183: Compose host ports default to loopback and both modes are opt-in (`openapi` / `mcp-http`). An inactive service no longer requires its credential during interpolation.
+- Both example services drop capabilities and enable `no-new-privileges`; selected-mode authentication remains enforced at startup.
+- Recreate wanted services with an explicit profile. Stop a previously default OpenAPI container when migrating to MCP-only operation; retain the named jobs volume.
+- See [v0.6.6 notes](../releases/v0.6.6.md) and [Compose deployment](../docker-compose.md).
+
+### Version `0.6.5`
+
+- Adds guarded HTTPS LXC template downloads with storage/filename checks, structured submission outcomes, native task cancellation and no blind retry.
+- Upgrades Ruff with an explicit existing-rule baseline and refreshes the pinned Python 3.11 container base image.
+- Restart workers/clients; add `download_template` to any custom high-risk operations list.
+- See [v0.6.5 notes](../releases/v0.6.5.md) and [template download example](../examples/download-lxc-template.md).
+
+### Version `0.6.4`
+
+- Adds native-precondition-backed offline QEMU migration and read-only assessment, plus guarded cloud-image import and serial console configuration.
+- Repairs approval-token dispatch, uncertain submission reporting, malformed evidence handling and configuration digest checks from the two contributed PRs.
+- Preserves shared-storage capacity semantics, generated CloudInit and serial sockets; rejects unsupported local devices/ISO dependencies.
+- Restart workers and reconnect clients. Include all three new mutations in any custom high-risk operations list.
+- See [v0.6.4 notes](../releases/v0.6.4.md).
+
+### Version `0.6.3`
+
+- Adds node-local time, storage capacity and diagnostics, public cluster join metadata, and conservative LXC migration assessment and submission tools.
+- Enforces migration confirmations and configured high-risk approval, rejects unknown readiness evidence, and reports uncertain submissions without automatic retries.
+- Preserves backup inventory completeness when cluster members are offline and reports missing RRD metrics as partial.
+- Upgrade and restart workers and MCP clients. Custom high-risk operation lists must include `migrate_container` to apply their approval policy to the new tool.
+- See [v0.6.3 notes](../releases/v0.6.3.md).
+
+### Version `0.6.2`
+
+- Updates Monty to 1.1.0 with compatible sandbox duration limits and a synchronized dependency lock.
+- Updates pinned GitHub and Docker Actions and keeps immutable-pin validation compatible with patch updates.
+- See [v0.6.2 notes](../releases/v0.6.2.md).
+
+### Version `0.6.1`
+
+- Adds polling reuse, bounded tool waiting, latency histograms and opt-in independent API sessions.
+- Separates policy and persistence modules and requires complete critical branch coverage.
+- See [v0.6.1 notes](../releases/v0.6.1.md).
+
+### Version `0.6.0`
+
+- Adds opt-in guarded node SSH commands, lazy startup audit loading, client-specific Code Mode discovery and verified publication retries.
+- See [v0.6.0 notes](../releases/v0.6.0.md).
+
+### Version `0.5.27`
+
+- Repairs guest ID path validation, rollback retry dependency checks, Unicode approval comparison and partial backup metrics found during the independent review.
+- See [v0.5.27 notes](../releases/v0.5.27.md).
+
+### Version `0.5.26`
+
+- Repairs the comprehensive project audit findings, adds bounded runtime operations and requires complete runtime statement coverage.
+- See [v0.5.26 notes](../releases/v0.5.26.md) and [runtime operations](../runtime-safety-and-operations.md) for upgrade and authorization details.
+
 ### Version `0.5.25`
 
 - Release date: 2026-10-07
 - Fix Chromium OAuth consent navigation through cross-origin callback redirects (#143).
-- Successful consent POSTs return `303` and callbacks receive GET; SDK authorization redirects remain `302`.
-- Retain the fixed form target, escaped client details, anti-framing/no-referrer protections and failed-login rate limiting.
-- Upgrade: install `proxmox-mcp-plus==0.5.25` or pull `ghcr.io/rekklesna/proxmoxmcp-plus:0.5.25`, then restart and retry OAuth. No configuration or database migration is required.
-- Independent real-Chromium/PostgreSQL testing used local callback services; a live ChatGPT account was not connected.
-- See the [v0.5.25 release notes](https://github.com/RekklesNA/ProxmoxMCP-Plus/releases/tag/v0.5.25) for validation and rollback behavior.
+- Successful consent POSTs return `303` and follow callbacks with GET; SDK authorization redirects remain `302`.
+- Retain the fixed same-origin form target, escaped client details, anti-framing/no-referrer protections and failed-login rate limiting.
+- Upgrade and restart the service; no configuration or database migration is needed.
+- See [v0.5.25 notes](../releases/v0.5.25.md) for browser verification and rollback behavior.
 
 ### Version `0.5.24`
 
 - Release date: 2026-10-01
 - Use the environment's `MCP_API_KEY` for OAuth browser consent; ignore legacy `MCP_OAUTH_KEY_VERSION`.
-- Preserve legacy key metadata for old-worker compatibility and same-key rollback. Fresh databases do not create the old table.
+- Preserve legacy key metadata for old-worker compatibility and same-key rollback.
 - Key changes preserve OAuth clients, authorization codes and issued tokens; use explicit revocation when needed.
-- Stop every instance using the issuer before rotating the key, then restart all with the same new value. Stale instances are not disabled by a database guard.
-- Upgrade: install `proxmox-mcp-plus==0.5.24` or pull `ghcr.io/rekklesna/proxmoxmcp-plus:0.5.24`.
-- Rollback: keep the original key and legacy version. After key rotation, restore the original configuration or follow the old version's rotation procedure, which invalidates OAuth state.
-- See the [v0.5.24 release and upgrade notes](https://github.com/RekklesNA/ProxmoxMCP-Plus/releases/tag/v0.5.24).
+- Stop all instances before rotating the key, then restart them with the same new value. Stale instances are not disabled by a database guard.
+- See [v0.5.24 upgrade and rollback notes](../releases/v0.5.24.md).
+
+### Version `0.5.23`
+
+- Fix default command deny rules, LXC restore parameters, task cancellation, and poll/retry races.
+- Report backup query failures and partial results instead of an empty list.
+- Append job audit events separately with opt-in retention; stop workers and back up SQLite before upgrading.
+- Add opt-in Code Mode worker reuse with isolated sessions and a local benchmark.
+- Include PR #139's PgDog-compatible OAuth pool reset and matching asyncpg metadata.
+- See [v0.5.23 upgrade notes](../releases/v0.5.23.md).
+
+### Version `0.5.22`
+
+- Release date: 2026-09-26
+- Summary: opt-in MCP Streamable HTTP OAuth authorization-code flow with PKCE and PostgreSQL state (#138).
+- The existing API-key Bearer mode remains the default. OAuth mode requires PostgreSQL, an issuer URL, and the existing `MCP_API_KEY` as the human consent credential.
+- Browser consent never returns the API key to an OAuth client. Key-version rotation invalidates issued credentials across workers.
+- Security review hardens persisted key verification, HTTP startup validation, and authorization/refresh-token expiry checks.
+- Upgrade: install `proxmox-mcp-plus==0.5.22` or pull GHCR `0.5.22`. Configure OAuth explicitly if desired and reconnect clients. See [v0.5.22 notes](../releases/v0.5.22.md).
+
+
+### Version `0.5.21`
+
+- Release date: 2026-09-26
+- Summary: prevent long LXC commands from blocking MCP; add read-only `list_bridges` (#135).
+- Commands have a 60-second remote deadline plus 5-second kill grace, and a bounded local SSH wait. Containers require GNU coreutils `/usr/bin/timeout`.
+- Upgrade: install `proxmox-mcp-plus==0.5.21` or pull GHCR `0.5.21`, restart/reconnect clients; add `list_bridges` to explicit allowlists if desired.
+- Details and limitations: [v0.5.21 notes](../releases/v0.5.21.md).
+
+### Version `0.5.20`
+
+- Release date: 2026-09-24
+- Summary: detailed node CPU, load, memory, swap and root filesystem status (#134).
+- Preserve valid zero CPU samples; optional cluster CPU enrichment only fills missing readings and tolerates permission failures.
+- Show zero available memory; prefer `rootfs` with the legacy `disk` mapping as fallback.
+- Upgrade: install `proxmox-mcp-plus==0.5.20` or pull GHCR `0.5.20`, then restart/reconnect. No configuration migration required.
+- Details: [v0.5.20 notes](../releases/v0.5.20.md).
+
+### Version `0.5.19`
+
+- Release date: 2026-09-21
+- Summary: optional Code Mode, VM ISO and network configuration, LXC static addressing/network edits, and explicit externally protected HTTP authentication opt-out (#130, #131, #132).
+- New tool: `update_container_network`; preserve existing full-catalog and DHCP defaults.
+- Native HTTP: Streamable HTTP and SSE require a key unless `MCP_ALLOW_UNAUTHENTICATED_HTTP=true` is explicitly configured. A configured key is always enforced.
+- Release integrity: metadata/tag/archive version checks prevent the v0.5.18 tag-versus-package mismatch from recurring. Historical tags are retained.
+- Upgrade: install `proxmox-mcp-plus==0.5.19` or pull GHCR `0.5.19`, configure HTTP authentication and reconnect clients. See [v0.5.19 notes](../releases/v0.5.19.md).
+- Rollback: remove new config/filter entries first; existing guest changes are not reversed.
+
+### Version `0.5.17`
+
+- Release date: 2026-09-16
+- Summary: adds VM provisioning tools with target-aware approval and permission handling (#127).
+- New tools: `get_next_vmid`, `update_vm_config`, and `get_vm_ip_addresses`.
+- Safety: VM configuration updates follow the selected target's high-risk policy; read-only targets reject updates. Configuration writes do not require `VM.Audit`, and Guest Agent permission errors remain visible.
+- Configuration: the audit-only default is unchanged. Add `update_vm_config` to custom high-risk operation lists and add desired new tools to explicit allowlists.
+- Upgrade: install `proxmox-mcp-plus==0.5.17` or pull GHCR `0.5.17`, then restart/reconnect. See `docs/releases/v0.5.17.md`.
+- Rollback: `0.5.16` removes the three new tools; remove their names from explicit exposure lists first. Existing VM changes are not reverted.
+
+### Version `0.5.16`
+
+- Release date: 2026-09-12
+- Summary: fixes false `Quorum: NOT OK` reports for standalone nodes (#125).
+- Changed behavior: cluster metadata is selected by type; standalone name/quorum show `n/a (not clustered)`, while missing data shows `unknown`. Real quorum failures still show `NOT OK`.
+- Configuration: no changes or migrations required.
+- Upgrade: install `proxmox-mcp-plus==0.5.16` or pull GHCR `0.5.16`, then restart. See `docs/releases/v0.5.16.md`.
+- Rollback: `0.5.15` uses the same configuration but restores the reporting bug.
 
 ### Version `0.5.15`
 
@@ -166,7 +366,7 @@ Use this page to track version-level behavior changes, upgrade steps, and rollba
   - `docs/releases/v0.5.11.md`
   - `docs/wiki/Release & Upgrade Notes.md`
 - Upgrade steps:
-  - pull `ghcr.io/rekklesna/proxmoxmcp-plus:0.5.11` or `latest` normally; Docker selects the host architecture automatically
+  - pull `ghcr.io/im-xiangda-li/proxmoxmcp-plus:0.5.11` or `latest` normally; Docker selects the host architecture automatically
   - no Compose or MCP client configuration change is required
 - Rollback notes:
   - use `v0.5.10` if a registry or Docker installation cannot consume a multi-architecture manifest

@@ -4,7 +4,7 @@ This page restores the wiki entry for SSH-backed LXC command execution.
 
 The canonical setup guide lives in the repository docs:
 
-- [Container Command Execution and SSH Management](https://github.com/RekklesNA/ProxmoxMCP-Plus/blob/main/docs/container-command-execution.md)
+- [Container Command Execution and SSH Management](../container-command-execution.md)
 
 Use that guide when you need to enable:
 

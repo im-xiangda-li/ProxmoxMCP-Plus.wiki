@@ -25,7 +25,7 @@ On the Docker host, join Open WebUI and ProxmoxMCP-Plus to the same user-defined
 ```sh
 docker network create proxmox-webui
 docker network connect proxmox-webui open-webui
-docker run -d --name proxmox-mcp --network proxmox-webui   --env-file ./mcp-http.env   -e PROXMOX_MCP_MODE=mcp-http   -e PROXMOX_MCP_CONFIG=/config/proxmox-readonly.json   --mount type=bind,source="$PWD/proxmox-readonly.json",target=/config/proxmox-readonly.json,readonly   ghcr.io/rekklesna/proxmoxmcp-plus:0.7.0
+docker run -d --name proxmox-mcp --network proxmox-webui   --env-file ./mcp-http.env   -e PROXMOX_MCP_MODE=mcp-http   -e PROXMOX_MCP_CONFIG=/config/proxmox-readonly.json   --mount type=bind,source="$PWD/proxmox-readonly.json",target=/config/proxmox-readonly.json,readonly   ghcr.io/im-xiangda-li/proxmoxmcp-plus:0.7.0
 ```
 
 If your Proxmox API uses a private CA, mount the trusted CA bundle in the MCP container and point `REQUESTS_CA_BUNDLE` at its path inside the container. Use a Proxmox DNS name that matches its certificate.
@@ -46,4 +46,4 @@ Open WebUI's verification endpoint accepted the configured key, returned the thr
 
 This test covered connection, authentication, and tool calls using a simulated Proxmox API. Model-driven chat output depends on the model you select.
 
-[Open WebUI MCP documentation](https://docs.openwebui.com/features/extensibility/mcp/) · [ProxmoxMCP-Plus v0.7.0](https://github.com/RekklesNA/ProxmoxMCP-Plus/releases/tag/v0.7.0)
+[Open WebUI MCP documentation](https://docs.openwebui.com/features/extensibility/mcp/) · [ProxmoxMCP-Plus v0.7.0](https://github.com/im-xiangda-li/ProxmoxMCP-Plus/releases/tag/v0.7.0)

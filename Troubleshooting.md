@@ -67,8 +67,8 @@ Check:
 - Docker Compose received `MCP_API_KEY` from the shell or `.env` file
 - `MCP_API_KEY` was not confused with the OpenAPI-only `PROXMOX_API_KEY`
 
-If the variable is deliberately omitted for trusted local development, startup logs a
-warning and `/mcp` retains its backward-compatible unauthenticated behavior.
+If the variable is omitted, native HTTP startup fails closed. For trusted local
+development with external access control, explicitly set `MCP_ALLOW_UNAUTHENTICATED_HTTP=true`.
 
 ## OpenAPI `/docs` Works But Tool Calls Fail
 
@@ -146,7 +146,7 @@ Check:
 - the sudo rule for `pct exec` exists if `use_sudo=true`
 - command policy is not blocking the command
 
-Also see [Container Command Execution Guide](https://github.com/RekklesNA/ProxmoxMCP-Plus/blob/main/docs/container-command-execution.md).
+Also see [Container Command Execution Guide](https://github.com/im-xiangda-li/ProxmoxMCP-Plus/blob/main/docs/container-command-execution.md).
 
 ## Tool Is Registered But Returns Empty Results
 

@@ -2,7 +2,7 @@
 
 Which guests are stopped, and which nodes are offline? You can ask Claude Code for that inventory using ProxmoxMCP-Plus. This walkthrough uses v0.7.0 and exposes three tools: `get_nodes`, `get_vms`, and `get_containers`.
 
-![Claude Code connection check and actual MCP tool output from a simulated Proxmox API](https://raw.githubusercontent.com/wiki/RekklesNA/ProxmoxMCP-Plus/images/proxmox-readonly-claude-code.gif)
+![Claude Code connection check and actual MCP tool output from a simulated Proxmox API](https://raw.githubusercontent.com/wiki/im-xiangda-li/ProxmoxMCP-Plus/images/proxmox-readonly-claude-code.gif)
 
 The demo uses the published package against a local Proxmox API fixture. The node and guest names are sample data.
 
@@ -66,4 +66,4 @@ Stopped LXC: media-cache (203), pve-lab-a
 
 If the process fails to start, check that `uvx` is on your PATH and Claude Code can read the JSON path. For a TLS error with a private CA, add `"REQUESTS_CA_BUNDLE=/absolute/path/to/ca-bundle.pem"` after the config path in the same `--env` argument list. Keep `verify_ssl` enabled. If an API call returns 401, check the user, token name, and secret. For 403 or unexpectedly empty results, check the ACLs for both the user and the token.
 
-If you try this on your lab, I'd like to hear which check you'd add to the first report. Please leave hostnames and credentials out of anything you share. [ProxmoxMCP-Plus on GitHub](https://github.com/RekklesNA/ProxmoxMCP-Plus)
+If you try this on your lab, I'd like to hear which check you'd add to the first report. Please leave hostnames and credentials out of anything you share. [ProxmoxMCP-Plus on GitHub](https://github.com/im-xiangda-li/ProxmoxMCP-Plus)
